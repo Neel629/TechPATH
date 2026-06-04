@@ -98,84 +98,182 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# --- Role Data (Normal Tools vs AI Tools & steps) ---
+# --- Tool Level Mapping & Role Data ---
+TOOL_LEVEL_MAPPING = {
+    # Data / Analysis
+    "Excel": "Beginner", "SQL": "Beginner", "Google Analytics": "Beginner", "Metabase": "Beginner",
+    "Python": "Beginner", "R": "Beginner", "Tableau": "Intermediate", "Power BI": "Intermediate", 
+    "Pandas": "Intermediate", "NumPy": "Intermediate", "Scikit-learn": "Intermediate",
+    "Apache Spark": "Advanced", "Hadoop": "Advanced", "Databricks": "Advanced",
+    "Jupyter": "Beginner", "Statsmodels": "Intermediate", "SQL Server": "Beginner",
+    
+    # SWE / ML Eng
+    "Git": "Beginner", "Jira": "Beginner", "Figma": "Beginner", "Notion": "Beginner", "Amplitude": "Intermediate", "Mixpanel": "Intermediate",
+    "Docker": "Advanced", "FastAPI": "Intermediate", "Flask": "Intermediate", 
+    "Kubernetes": "Master", "Terraform": "Master", "AWS": "Advanced", "GCP": "Advanced", "Azure": "Advanced",
+    "C++": "Intermediate", "CUDA": "Master",
+    
+    # ML / NLP / CV
+    "OpenCV": "Intermediate", "NLTK": "Intermediate", "Spacy": "Intermediate", "Regex": "Beginner",
+    "TensorFlow": "Advanced", "PyTorch": "Advanced", "Keras": "Intermediate", "XGBoost": "Intermediate",
+    "Elasticsearch": "Advanced", "Albumentations": "Intermediate", "SciPy": "Intermediate",
+    "KDB+/q": "Master", "Zipline": "Advanced", "Hugging Face": "Advanced", "Pinecone": "Master"
+}
+
 ROLE_MASTERY_DATA = {
     "Data Analyst": {
-        "steps": [
-            "1. Master SQL for data extraction and manipulation.",
-            "2. Learn Python/R for data cleaning and exploratory data analysis (EDA).",
-            "3. Understand visualization tools like Power BI or Tableau.",
-            "4. Learn basic statistics and A/B testing methodologies.",
-            "5. Build projects focusing on actionable business insights."
-        ],
-        "normal_tools": ["[Tableau](https://www.tableau.com/)", "[Power BI](https://powerbi.microsoft.com/)", "[Excel](https://www.microsoft.com/en-us/microsoft-365/excel)", "[SQL Server](https://www.microsoft.com/en-us/sql-server)", "[Google Analytics](https://analytics.google.com/)", "[Metabase](https://www.metabase.com/)"],
-        "ai_tools": ["[ChatGPT (Data Analysis)](https://chat.openai.com/)", "[GitHub Copilot](https://github.com/features/copilot)", "[Julius AI](https://julius.ai/)", "[Claude 3](https://claude.ai/)", "[Akkio](https://www.akkio.com/)"]
+        "Beginner": {
+            "skills": ["Excel", "Data Cleaning", "Data Validation", "Basic Statistics", "Data Visualization Fundamentals", "SQL Basics", "Business Metrics", "Data Storytelling"],
+            "traditional_tools": ["Microsoft Excel", "Google Sheets", "MySQL", "PostgreSQL", "Power BI"],
+            "ai_tools": ["ChatGPT", "Claude", "NotebookLM", "Perplexity AI", "Rows AI"]
+        },
+        "Intermediate": {
+            "skills": ["Advanced SQL", "Dashboard Building", "KPI Design", "Data Modeling", "Exploratory Data Analysis (EDA)", "Business Intelligence", "Data Warehousing Basics"],
+            "traditional_tools": ["Power BI", "Tableau", "Python", "Jupyter Notebook", "SQL Server"],
+            "ai_tools": ["Power BI Copilot", "Tableau Pulse", "Hex AI", "Polymer Search AI", "Akkio"]
+        },
+        "Advanced": {
+            "skills": ["Statistical Analysis", "A/B Testing", "Forecasting", "Python Automation", "Data Pipelines", "Big Data Fundamentals", "Predictive Analytics"],
+            "traditional_tools": ["Python", "Pandas", "NumPy", "Matplotlib", "Apache Spark", "Snowflake", "Databricks"],
+            "ai_tools": ["Databricks AI Assistant", "ThoughtSpot AI", "Julius AI"]
+        },
+        "Master": {
+            "skills": ["Data Strategy", "Analytics Leadership", "Experimentation Systems", "Revenue Analytics", "Product Analytics", "Data Governance", "Executive Reporting"],
+            "traditional_tools": ["Snowflake", "Databricks", "Airflow", "dbt", "Looker"],
+            "ai_tools": ["Tellius AI", "Dataiku AI Analytics", "ThoughtSpot Sage"]
+        }
     },
     "Data Scientist": {
-        "steps": [
-            "1. Deepen knowledge in probability, statistics, and linear algebra.",
-            "2. Master machine learning algorithms (regression, classification, clustering).",
-            "3. Learn model evaluation and hyperparameter tuning.",
-            "4. Understand big data technologies (Spark, Hadoop) if dealing with scale.",
-            "5. Deploy basic models using Flask, FastAPI, or Streamlit."
-        ],
-        "normal_tools": ["[Pandas](https://pandas.pydata.org/)", "[Scikit-learn](https://scikit-learn.org/)", "[Apache Spark](https://spark.apache.org/)", "[Databricks](https://www.databricks.com/)", "[Jupyter](https://jupyter.org/)", "[FastAPI](https://fastapi.tiangolo.com/)"],
-        "ai_tools": ["[TensorFlow](https://www.tensorflow.org/)", "[PyTorch](https://pytorch.org/)", "[XGBoost](https://xgboost.readthedocs.io/)", "[MLflow](https://mlflow.org/)", "[H2O.ai](https://h2o.ai/)", "[DataRobot](https://www.datarobot.com/)"]
+        "Beginner": {
+            "skills": ["Python", "Statistics", "Probability", "Linear Algebra", "Data Wrangling", "EDA"],
+            "traditional_tools": ["Python", "Jupyter", "Pandas", "NumPy", "Matplotlib"],
+            "ai_tools": ["ChatGPT", "Claude", "NotebookLM", "Perplexity", "Julius AI"]
+        },
+        "Intermediate": {
+            "skills": ["Machine Learning Fundamentals", "Feature Engineering", "Model Evaluation", "Regression", "Classification", "Clustering"],
+            "traditional_tools": ["Scikit-learn", "XGBoost", "LightGBM", "MLflow", "Weights & Biases"],
+            "ai_tools": ["Google Colab AI", "DataRobot AI Platform", "H2O AI Cloud"]
+        },
+        "Advanced": {
+            "skills": ["Deep Learning", "Neural Networks", "Time Series Forecasting", "Recommendation Systems", "MLOps Basics"],
+            "traditional_tools": ["TensorFlow", "PyTorch", "Keras", "Docker", "FastAPI"],
+            "ai_tools": ["Vertex AI", "Azure AI Studio", "Amazon SageMaker"]
+        },
+        "Master": {
+            "skills": ["Research-Level ML", "Reinforcement Learning", "Generative AI", "LLM Architecture", "Distributed Training", "AI Strategy"],
+            "traditional_tools": ["Ray", "Kubeflow", "MLflow", "Kubernetes", "Apache Spark"],
+            "ai_tools": ["Hugging Face Hub", "OpenAI Platform", "Anthropic API Platform"]
+        }
     },
     "ML Engineer": {
-        "steps": [
-            "1. Solidify software engineering principles (OOP, Git, CI/CD).",
-            "2. Master deep learning frameworks like PyTorch or TensorFlow.",
-            "3. Learn MLOps (model deployment, monitoring, model registries).",
-            "4. Get comfortable with cloud platforms (AWS/GCP/Azure) and Docker/Kubernetes.",
-            "5. Optimize models for production (ONNX, TensorRT)."
-        ],
-        "normal_tools": ["[Docker](https://www.docker.com/)", "[Kubernetes](https://kubernetes.io/)", "[AWS/GCP](https://aws.amazon.com/)", "[Git](https://git-scm.com/)", "[FastAPI](https://fastapi.tiangolo.com/)", "[Terraform](https://www.terraform.io/)"],
-        "ai_tools": ["[PyTorch](https://pytorch.org/)", "[TensorFlow](https://www.tensorflow.org/)", "[AWS SageMaker](https://aws.amazon.com/sagemaker/)", "[KubeFlow](https://www.kubeflow.org/)", "[MLflow](https://mlflow.org/)", "[Weights & Biases](https://wandb.ai/)"]
+        "Beginner": {
+            "skills": ["Python", "OOP", "Git", "SQL", "Data Structures"],
+            "traditional_tools": ["Python", "Git", "GitHub", "VS Code", "PostgreSQL"],
+            "ai_tools": ["ChatGPT", "Claude", "Cursor", "GitHub Copilot", "Perplexity"]
+        },
+        "Intermediate": {
+            "skills": ["ML Algorithms", "Feature Engineering", "APIs", "Model Deployment"],
+            "traditional_tools": ["Scikit-learn", "FastAPI", "Docker", "MLflow", "Weights & Biases"],
+            "ai_tools": ["GitHub Copilot", "Cursor", "Codeium", "Tabnine", "Continue.dev"]
+        },
+        "Advanced": {
+            "skills": ["MLOps", "CI/CD", "Monitoring", "Distributed Systems"],
+            "traditional_tools": ["Kubeflow", "Airflow", "Kubernetes", "Spark", "Terraform"],
+            "ai_tools": ["Databricks Assistant", "Vertex AI", "SageMaker"]
+        },
+        "Master": {
+            "skills": ["Production AI Systems", "LLMOps", "Infrastructure Design", "AI Architecture"],
+            "traditional_tools": ["Ray", "Kubernetes", "Kafka", "LangGraph", "vLLM"],
+            "ai_tools": ["OpenAI Platform", "Hugging Face", "Anthropic API"]
+        }
     },
     "NLP Engineer": {
-        "steps": [
-            "1. Learn text processing fundamentals (tokenization, stemming, TF-IDF).",
-            "2. Understand word embeddings (Word2Vec, GloVe).",
-            "3. Master Transformers and attention mechanisms.",
-            "4. Get hands-on with Hugging Face ecosystem and LLM fine-tuning.",
-            "5. Learn prompt engineering and RAG architectures."
-        ],
-        "normal_tools": ["[Python](https://www.python.org/)", "[NLTK](https://www.nltk.org/)", "[Spacy](https://spacy.io/)", "[Elasticsearch](https://www.elastic.co/)"],
-        "ai_tools": ["[Hugging Face Transformers](https://huggingface.co/docs/transformers/)", "[LangChain](https://www.langchain.com/)", "[LlamaIndex](https://www.llamaindex.ai/)", "[OpenAI API](https://platform.openai.com/)", "[Pinecone](https://www.pinecone.io/)"]
+        "Beginner": {
+            "skills": ["Text Processing", "Python", "Regex", "NLP Basics"],
+            "traditional_tools": ["NLTK", "SpaCy", "Pandas", "Jupyter"],
+            "ai_tools": ["ChatGPT", "Claude", "Perplexity"]
+        },
+        "Intermediate": {
+            "skills": ["Sentiment Analysis", "Text Classification", "Embeddings", "Vector Databases"],
+            "traditional_tools": ["Transformers", "FAISS", "ChromaDB", "Pinecone"],
+            "ai_tools": ["OpenAI API", "Cohere", "Voyage AI"]
+        },
+        "Advanced": {
+            "skills": ["RAG Systems", "Fine-Tuning", "LLM Evaluation", "Prompt Engineering"],
+            "traditional_tools": ["LangChain", "LangGraph", "LlamaIndex", "Weaviate"],
+            "ai_tools": ["Hugging Face", "OpenAI", "Anthropic"]
+        },
+        "Master": {
+            "skills": ["Multi-Agent Systems", "Enterprise AI", "LLM Architecture"],
+            "traditional_tools": ["vLLM", "Triton", "Ray Serve", "DSPy"],
+            "ai_tools": ["Claude API", "OpenAI Platform", "Gemini API"]
+        }
     },
     "Computer Vision Engineer": {
-        "steps": [
-            "1. Learn image processing basics with OpenCV.",
-            "2. Understand CNN architectures (ResNet, YOLO, EfficientNet).",
-            "3. Practice object detection, segmentation, and image generation.",
-            "4. Learn to handle and augment large image datasets.",
-            "5. Optimize inference for edge devices (CUDA, TensorRT)."
-        ],
-        "normal_tools": ["[OpenCV](https://opencv.org/)", "[Python](https://www.python.org/)", "[C++](https://isocpp.org/)", "[CUDA](https://developer.nvidia.com/cuda-toolkit)", "[Albumentations](https://albumentations.ai/)"],
-        "ai_tools": ["[PyTorch Vision](https://pytorch.org/vision/stable/index.html)", "[TensorFlow Object Detection](https://github.com/tensorflow/models/tree/master/research/object_detection)", "[YOLO](https://pjreddie.com/darknet/yolo/)", "[Roboflow](https://roboflow.com/)", "[Midjourney API](https://www.midjourney.com/)"]
+        "Beginner": {
+            "skills": ["Image Processing", "OpenCV", "Python", "NumPy"],
+            "traditional_tools": ["OpenCV", "Jupyter", "Python"],
+            "ai_tools": ["ChatGPT", "Claude", "Roboflow"]
+        },
+        "Intermediate": {
+            "skills": ["CNNs", "Object Detection", "Segmentation"],
+            "traditional_tools": ["TensorFlow", "PyTorch", "YOLO"],
+            "ai_tools": ["Roboflow", "Label Studio AI", "Ultralytics"]
+        },
+        "Advanced": {
+            "skills": ["Vision Transformers", "Multimodal AI", "Video Analytics"],
+            "traditional_tools": ["Detectron2", "MMDetection", "DeepStream"],
+            "ai_tools": ["Hugging Face Vision Models", "Vertex AI Vision"]
+        },
+        "Master": {
+            "skills": ["Autonomous Systems", "Edge AI", "Foundation Models"],
+            "traditional_tools": ["NVIDIA CUDA", "TensorRT", "Triton Inference Server"],
+            "ai_tools": ["NVIDIA AI Enterprise", "Gemini Vision"]
+        }
     },
     "AI Product Manager": {
-        "steps": [
-            "1. Understand the AI/ML lifecycle from data to deployment.",
-            "2. Learn to define AI metrics vs Business metrics.",
-            "3. Master stakeholder communication and requirement gathering.",
-            "4. Understand data privacy, ethics, and bias in AI.",
-            "5. Stay updated with generative AI capabilities to identify product opportunities."
-        ],
-        "normal_tools": ["[Jira](https://www.atlassian.com/software/jira)", "[Mixpanel](https://mixpanel.com/)", "[Figma](https://www.figma.com/)", "[Notion](https://www.notion.so/)", "[Amplitude](https://amplitude.com/)"],
-        "ai_tools": ["[ChatGPT/Claude (Brainstorming)](https://chat.openai.com/)", "[Perplexity](https://www.perplexity.ai/)", "[Midjourney (Mockups)](https://www.midjourney.com/)", "[GitHub Copilot](https://github.com/features/copilot)"]
+        "Beginner": {
+            "skills": ["Product Thinking", "User Research", "Market Research", "Agile"],
+            "traditional_tools": ["Notion", "Jira", "Trello"],
+            "ai_tools": ["ChatGPT", "Claude", "Perplexity"]
+        },
+        "Intermediate": {
+            "skills": ["Product Analytics", "Experimentation", "User Journey Mapping"],
+            "traditional_tools": ["Mixpanel", "Amplitude", "Power BI"],
+            "ai_tools": ["Gamma", "Tome", "Notion AI"]
+        },
+        "Advanced": {
+            "skills": ["AI Product Design", "AI Governance", "AI Roadmaps"],
+            "traditional_tools": ["Figma", "Miro", "Productboard"],
+            "ai_tools": ["Claude", "OpenAI Platform", "NotebookLM"]
+        },
+        "Master": {
+            "skills": ["AI Strategy", "AI Economics", "Enterprise AI Transformation"],
+            "traditional_tools": ["Productboard", "Tableau", "Snowflake"],
+            "ai_tools": ["OpenAI Enterprise", "Anthropic Enterprise"]
+        }
     },
     "Quant Researcher": {
-        "steps": [
-            "1. Master advanced calculus, probability, and stochastic calculus.",
-            "2. Learn time series analysis and econometrics.",
-            "3. Implement quantitative models in Python or C++.",
-            "4. Backtest trading strategies ensuring no data leakage.",
-            "5. Understand market microstructure and algorithmic trading."
-        ],
-        "normal_tools": ["[KDB+/q](https://kx.com/)", "[Pandas](https://pandas.pydata.org/)", "[NumPy](https://numpy.org/)", "[C++](https://isocpp.org/)", "[SciPy](https://scipy.org/)", "[Zipline](https://zipline.ml/)"],
-        "ai_tools": ["[TensorFlow (Deep Quant)](https://www.tensorflow.org/)", "[PyTorch](https://pytorch.org/)", "[Ray RLlib](https://docs.ray.io/en/latest/rllib/index.html)", "[Keras](https://keras.io/)"]
+        "Beginner": {
+            "skills": ["Probability", "Statistics", "Python", "Financial Markets"],
+            "traditional_tools": ["Python", "Excel", "Pandas"],
+            "ai_tools": ["ChatGPT", "Claude", "Perplexity"]
+        },
+        "Intermediate": {
+            "skills": ["Time Series Analysis", "Portfolio Theory", "Factor Investing"],
+            "traditional_tools": ["NumPy", "SciPy", "Statsmodels"],
+            "ai_tools": ["Julius AI", "DataRobot"]
+        },
+        "Advanced": {
+            "skills": ["Quantitative Modeling", "Algorithmic Trading", "Risk Analytics"],
+            "traditional_tools": ["QuantConnect", "Backtrader", "PyPortfolioOpt"],
+            "ai_tools": ["BloombergGPT-style Financial Models", "OpenAI API"]
+        },
+        "Master": {
+            "skills": ["High-Frequency Trading", "Stochastic Calculus", "Market Microstructure", "Alpha Research"],
+            "traditional_tools": ["KDB+", "Apache Kafka", "Spark"],
+            "ai_tools": ["Custom LLMs", "Proprietary Quant AI Systems"]
+        }
     }
 }
 
@@ -280,29 +378,49 @@ else:
         st.markdown("## Role Mastery Guide")
         role_select = st.selectbox("Select a role to view mastery steps and tools:", list(ROLE_MASTERY_DATA.keys()), index=list(ROLE_MASTERY_DATA.keys()).index(best_role) if best_role in ROLE_MASTERY_DATA else 0)
         
-        st.markdown(f"#### Steps to Master {role_select}")
-        for step in ROLE_MASTERY_DATA[role_select]["steps"]:
-            st.markdown(f"- {step}")
+        level_select = st.select_slider(
+            "Select Your Current Level:",
+            options=["Beginner", "Intermediate", "Advanced", "Master"],
+            value="Beginner"
+        )
         
-        t_col1, t_col2 = st.columns(2)
+        st.markdown(f"#### {level_select} Core Skills for {role_select}")
+        skills_html = "".join([f"<span class='highlight' style='margin-right: 10px; padding: 4px 8px; border: 1px solid #E5E7EB; border-radius: 4px; display: inline-block; margin-bottom: 5px;'>{s}</span>" for s in ROLE_MASTERY_DATA[role_select][level_select]["skills"]])
+        st.markdown(f"<div style='margin-bottom: 20px;'>{skills_html}</div>", unsafe_allow_html=True)
+        
+        t_col1, t_col2, t_col3 = st.columns(3)
         with t_col1:
-            st.markdown("#### Normal Tools (From Data)")
+            st.markdown(f"#### Recommended Tools")
+            for tool in ROLE_MASTERY_DATA[role_select][level_select]["traditional_tools"]:
+                st.markdown(f"- [{tool}](https://www.google.com/search?q={tool.replace(' ', '+')}+tool)")
+        with t_col2:
+            st.markdown(f"#### AI Tools")
+            for tool in ROLE_MASTERY_DATA[role_select][level_select]["ai_tools"]:
+                st.markdown(f"- [{tool}](https://www.google.com/search?q={tool.replace(' ', '+')}+AI+tool)")
+        with t_col3:
+            st.markdown(f"#### Data-Based Tools")
             role_df = df[df['job_title'] == role_select]
             if not role_df.empty:
                 role_tools = []
                 for t_list in role_df['tools_list']:
                     role_tools.extend(t_list)
-                # Ensure we have data
-                top_role_tools = [t[0] for t in Counter(role_tools).most_common(6)]
+                    
+                filtered_tools = []
+                for tool in role_tools:
+                    mapped_level = TOOL_LEVEL_MAPPING.get(tool, "Intermediate")
+                    if mapped_level == level_select:
+                        filtered_tools.append(tool)
+                        
+                top_role_tools = [t[0] for t in Counter(filtered_tools).most_common(6)]
+                
+                if not top_role_tools:
+                    st.markdown("*No specific tools mapped to this level in the dataset. Showing general top tools instead.*")
+                    top_role_tools = [t[0] for t in Counter(role_tools).most_common(6)]
             else:
                 top_role_tools = ["No data available"]
                 
             for tool in top_role_tools:
                 st.markdown(f"- [{tool}](https://www.google.com/search?q={tool.replace(' ', '+')}+tool)")
-        with t_col2:
-            st.markdown("#### AI Tools")
-            for tool in ROLE_MASTERY_DATA[role_select]["ai_tools"]:
-                st.markdown(f"- <span class='highlight'>{tool}</span>", unsafe_allow_html=True)
 
 # --- Deep Analysis ---
 st.markdown("## Deep Market Analysis")
