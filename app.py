@@ -6,7 +6,7 @@ import re
 from collections import Counter
 
 # Set page configuration with a highly searchable SEO title
-st.set_page_config(page_title="TechPath | AI Job Market Analyzer & Career Roadmap", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="TechPath | AI Job Market Analyzer & Career Roadmap", page_icon="Logo Techpath.png", layout="wide", initial_sidebar_state="expanded")
 
 # Inject SEO Meta Tags into the HTML
 st.markdown("""
@@ -330,6 +330,7 @@ for skills in df['skills_list']:
 unique_skills = sorted(list(set(all_skills)))
 
 # --- Main Layout ---
+st.image("Logo Techpath.png", width=80)
 st.title("TechPath")
 st.markdown("Navigate the IT & AI job market with clear, data-driven insights.")
 
