@@ -322,22 +322,20 @@ for skills in df['skills_list']:
     all_skills.extend(skills)
 unique_skills = sorted(list(set(all_skills)))
 
-# --- Sidebar ---
-st.sidebar.title("Settings")
-st.sidebar.markdown("Define your profile to get personalized recommendations.")
-
-selected_skills = st.sidebar.multiselect(
-    "Select your current skills:",
-    options=unique_skills,
-    default=["Python", "SQL"] if "Python" in unique_skills and "SQL" in unique_skills else []
-)
-
 # --- Main Layout ---
 st.title("TechPath")
 st.markdown("Navigate the IT & AI job market with clear, data-driven insights.")
 
+with st.popover("⚙️ Your Skills"):
+    st.markdown("**Define your profile to get personalized recommendations.**")
+    selected_skills = st.multiselect(
+        "Select your current skills:",
+        options=unique_skills,
+        default=["Python", "SQL"] if "Python" in unique_skills and "SQL" in unique_skills else []
+    )
+
 if not selected_skills:
-    st.warning("Please select at least one skill from the sidebar to see personalized recommendations.")
+    st.warning("Please select at least one skill from the Settings button above to see personalized recommendations.")
 else:
     # --- Recommendation Engine Logic ---
     df['match_score'] = df['skills_list'].apply(lambda x: len(set(x).intersection(set(selected_skills))))
@@ -435,15 +433,18 @@ with d_col1:
     fig1 = px.bar(
         loc_salary, x='salary_avg_lpa', y='location', orientation='h',
         color='location', color_discrete_sequence=px.colors.qualitative.Vivid,
-        labels={'salary_avg_lpa': 'Average Salary (Lakhs INR)', 'location': 'Location'}
+        labels={'salary_avg_lpa': 'Average Salary (Lakhs INR)', 'location': 'Location'},
+        text_auto='.1f'
     )
+    fig1.update_traces(textposition='outside')
     fig1.update_layout(
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
         font=dict(color='#111827'),
         xaxis=dict(showgrid=True, gridcolor='#E5E7EB'),
         yaxis=dict(showgrid=False),
-        margin=dict(l=0, r=0, t=0, b=0)
+        margin=dict(l=0, r=0, t=0, b=0),
+        showlegend=False
     )
     fig1.update_yaxes(autorange="reversed")
     st.plotly_chart(fig1, use_container_width=True)
@@ -456,14 +457,16 @@ with d_col2:
     
     fig2 = px.pie(
         job_counts, values='count', names='job_title', hole=0.4,
-        color_discrete_sequence=px.colors.qualitative.Pastel
+        color_discrete_sequence=px.colors.qualitative.Pastel,
+        labels={'count': 'Number of Postings', 'job_title': 'Job Title'}
     )
+    fig2.update_traces(textposition='inside', textinfo='percent+label')
     fig2.update_layout(
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
         font=dict(color='#111827'),
         margin=dict(l=0, r=0, t=0, b=0),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.5, xanchor="center", x=0.5)
+        showlegend=False
     )
     st.plotly_chart(fig2, use_container_width=True)
 
@@ -475,15 +478,18 @@ industry_counts.columns = ['industry', 'count']
 fig3 = px.bar(
     industry_counts, x='industry', y='count',
     color='industry', color_discrete_sequence=px.colors.qualitative.Set2,
-    labels={'count': 'Number of Postings', 'industry': 'Industry'}
+    labels={'count': 'Number of Postings', 'industry': 'Industry'},
+    text_auto=True
 )
+fig3.update_traces(textposition='outside')
 fig3.update_layout(
     plot_bgcolor='rgba(0,0,0,0)',
     paper_bgcolor='rgba(0,0,0,0)',
     font=dict(color='#111827'),
     xaxis=dict(showgrid=False),
     yaxis=dict(showgrid=True, gridcolor='#E5E7EB'),
-    margin=dict(l=0, r=0, t=0, b=0)
+    margin=dict(l=0, r=0, t=0, b=0),
+    showlegend=False
 )
 st.plotly_chart(fig3, use_container_width=True)
 
