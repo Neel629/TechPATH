@@ -5,8 +5,15 @@ import plotly.graph_objects as go
 import re
 from collections import Counter
 
-# Set page configuration
-st.set_page_config(page_title="TechPath", layout="wide", initial_sidebar_state="expanded")
+# Set page configuration with a highly searchable SEO title
+st.set_page_config(page_title="TechPath | AI Job Market Analyzer & Career Roadmap", layout="wide", initial_sidebar_state="expanded")
+
+# Inject SEO Meta Tags into the HTML
+st.markdown("""
+    <meta name="description" content="TechPath is a data-driven career analyzer that maps your IT skills to high-demand roles like Data Scientist and ML Engineer, providing step-by-step master guides and AI tool recommendations.">
+    <meta name="keywords" content="IT jobs, AI career, Machine Learning roadmap, Data Science skills, tech career guide, Streamlit app">
+    <meta name="author" content="Neel">
+""", unsafe_allow_html=True)
 
 # --- Custom CSS for Minimal White Theme ---
 st.markdown("""
